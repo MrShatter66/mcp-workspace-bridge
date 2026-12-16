@@ -144,7 +144,7 @@ export class ConfigManager {
 
   private loadFromDisk(): ServerConfig {
     const stat = fs.statSync(this.configPath);
-    const text = fs.readFileSync(this.configPath, 'utf8');
+    const text = fs.readFileSync(this.configPath, 'utf8').replace(/^\uFEFF/, '');
     const parsed = JSON.parse(text) as Partial<ServerConfig>;
     this.lastMtimeMs = stat.mtimeMs;
     return this.normalizeConfig(parsed);

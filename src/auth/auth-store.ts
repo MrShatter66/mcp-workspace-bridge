@@ -194,7 +194,8 @@ export class AuthStore {
 
   private loadFromDisk(): AuthStoreFile {
     const stat = fs.statSync(this.storePath);
-    const parsed = JSON.parse(fs.readFileSync(this.storePath, 'utf8')) as AuthStoreFile;
+    const rawText = fs.readFileSync(this.storePath, 'utf8').replace(/^\uFEFF/, '');
+    const parsed = JSON.parse(rawText) as AuthStoreFile;
     this.lastMtimeMs = stat.mtimeMs;
     return {
       version: 1,

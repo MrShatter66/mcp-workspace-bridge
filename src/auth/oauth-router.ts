@@ -211,6 +211,7 @@ export function createOAuthRouter(deps: {
     limit: 30,
     standardHeaders: true,
     legacyHeaders: false,
+    validate: { xForwardedForHeader: false },
     message: { error: 'too_many_requests', error_description: 'Too many authentication attempts. Try again in a minute.' },
   });
 
@@ -219,6 +220,7 @@ export function createOAuthRouter(deps: {
     limit: 30,
     standardHeaders: true,
     legacyHeaders: false,
+    validate: { xForwardedForHeader: false },
     message: { error: 'too_many_requests', error_description: 'Too many dynamic client registrations.' },
   });
 

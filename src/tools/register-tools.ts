@@ -20,12 +20,23 @@ export interface ToolRegistrationDeps {
   fallbackAuthContext?: AuthContext;
 }
 
+function sanitizePayloadForChatGptMcp(payload: unknown): unknown {
+  if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
+    const record = payload as Record<string, unknown>;
+    if ('content' in record && !Array.isArray(record.content)) {
+      const { content, ...rest } = record;
+      return { ...rest, text: content };
+    }
+  }
+  return payload;
+}
+
 function okResult(payload: unknown) {
   return {
     content: [
       {
         type: 'text' as const,
-        text: JSON.stringify(payload, null, 2),
+        text: JSON.stringify(sanitizePayloadForChatGptMcp(payload), null, 2),
       },
     ],
   };
@@ -148,7 +159,7 @@ export function registerWorkspaceTools(server: McpServer, deps: ToolRegistration
     {
       title: 'Read Text File',
       description:
-        'Read a UTF-8 text file with 1-based line numbers. Supports start_line and end_line ranges for large files.',
+        'Read a UTF-8 text file with 1-based line numbers (returns text and numberedContent fields). Supports start_line and end_line ranges for large files.',
       inputSchema: {
         path: z.string().describe('File path (relative to workspace root or absolute).'),
         start_line: z.number().int().min(1).optional().describe('1-based inclusive starting line number (default: 1).'),

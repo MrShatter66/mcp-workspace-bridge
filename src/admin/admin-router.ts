@@ -510,6 +510,7 @@ export function createAdminRouter(deps: {
     limit: 20,
     standardHeaders: true,
     legacyHeaders: false,
+    validate: { xForwardedForHeader: false },
     message: { error: 'Too many login attempts. Please wait one minute.' },
   });
 

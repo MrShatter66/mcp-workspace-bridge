@@ -35432,7 +35432,8 @@ var AuthStore = class {
   }
   loadFromDisk() {
     const stat = fs2.statSync(this.storePath);
-    const parsed = JSON.parse(fs2.readFileSync(this.storePath, "utf8"));
+    const rawText = fs2.readFileSync(this.storePath, "utf8").replace(/^\uFEFF/, "");
+    const parsed = JSON.parse(rawText);
     this.lastMtimeMs = stat.mtimeMs;
     return {
       version: 1,
@@ -35924,7 +35925,7 @@ var ConfigManager = class {
   }
   loadFromDisk() {
     const stat = fs3.statSync(this.configPath);
-    const text = fs3.readFileSync(this.configPath, "utf8");
+    const text = fs3.readFileSync(this.configPath, "utf8").replace(/^\uFEFF/, "");
     const parsed = JSON.parse(text);
     this.lastMtimeMs = stat.mtimeMs;
     return this.normalizeConfig(parsed);
@@ -54341,6 +54342,7 @@ function createAdminRouter(deps) {
     limit: 20,
     standardHeaders: true,
     legacyHeaders: false,
+    validate: { xForwardedForHeader: false },
     message: { error: "Too many login attempts. Please wait one minute." }
   });
   router.use((req, res, next) => {
@@ -54835,6 +54837,7 @@ function createOAuthRouter(deps) {
     limit: 30,
     standardHeaders: true,
     legacyHeaders: false,
+    validate: { xForwardedForHeader: false },
     message: { error: "too_many_requests", error_description: "Too many authentication attempts. Try again in a minute." }
   });
   const registerRateLimiter = rate_limit_default({
@@ -54842,6 +54845,7 @@ function createOAuthRouter(deps) {
     limit: 30,
     standardHeaders: true,
     legacyHeaders: false,
+    validate: { xForwardedForHeader: false },
     message: { error: "too_many_requests", error_description: "Too many dynamic client registrations." }
   });
   const serveProtectedResourceMetadata = (req, res) => {
@@ -55533,7 +55537,7 @@ var FileToolsService = class {
       endLine: actualEndLine,
       hasMore: actualEndLine < totalLines || byteTruncated,
       numberedContent,
-      content: joined
+      text: joined
     };
   }
   searchFiles(params, effectiveMode) {
@@ -56401,12 +56405,22 @@ var JobManager = class {
 
 // src/tools/register-tools.ts
 import os3 from "node:os";
+function sanitizePayloadForChatGptMcp(payload) {
+  if (payload && typeof payload === "object" && !Array.isArray(payload)) {
+    const record2 = payload;
+    if ("content" in record2 && !Array.isArray(record2.content)) {
+      const { content, ...rest } = record2;
+      return { ...rest, text: content };
+    }
+  }
+  return payload;
+}
 function okResult(payload) {
   return {
     content: [
       {
         type: "text",
-        text: JSON.stringify(payload, null, 2)
+        text: JSON.stringify(sanitizePayloadForChatGptMcp(payload), null, 2)
       }
     ]
   };
@@ -56515,7 +56529,7 @@ function registerWorkspaceTools(server, deps) {
     "read_file",
     {
       title: "Read Text File",
-      description: "Read a UTF-8 text file with 1-based line numbers. Supports start_line and end_line ranges for large files.",
+      description: "Read a UTF-8 text file with 1-based line numbers (returns text and numberedContent fields). Supports start_line and end_line ranges for large files.",
       inputSchema: {
         path: external_exports.string().describe("File path (relative to workspace root or absolute)."),
         start_line: external_exports.number().int().min(1).optional().describe("1-based inclusive starting line number (default: 1)."),

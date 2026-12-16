@@ -222,7 +222,8 @@ describe('Protocol, Security & Cross-Platform Matrix Tests', () => {
     const readRes = parseToolJson(
       (await client.callTool({ name: 'read_file', arguments: { path: 'from-sse.txt' } })) as never,
     );
-    expect(String(readRes.content)).toContain('SSE transport works');
+    expect(String(readRes.text)).toContain('SSE transport works');
+    expect('content' in readRes).toBe(false);
 
     await transport.close();
     await client.close();
@@ -411,7 +412,8 @@ describe('Protocol, Security & Cross-Platform Matrix Tests', () => {
     const fullReadOk = parseToolJson(
       (await client.callTool({ name: 'read_file', arguments: { path: chineseFile } })) as never,
     );
-    expect(String(fullReadOk.content)).toContain('更新后的中文内容');
+    expect(String(fullReadOk.text)).toContain('更新后的中文内容');
+    expect('content' in fullReadOk).toBe(false);
 
     const authStoreBlocked = await client.callTool({
       name: 'read_file',
@@ -479,5 +481,21 @@ describe('Protocol, Security & Cross-Platform Matrix Tests', () => {
 
     await transport.close();
     await client.close();
+  });
+
+  it('8. ConfigManager and AuthStore tolerate UTF-8 BOM on disk hot-reload', () => {
+    const current = server.configManager.getConfig();
+    const bomConfigJson = '\uFEFF' + JSON.stringify({ ...current, activeMode: 'read_only' }, null, 2) + '\n';
+    fs.writeFileSync(server.configManager.configPath, bomConfigJson, 'utf8');
+    const futureTime = new Date(Date.now() + 2000);
+    fs.utimesSync(server.configManager.configPath, futureTime, futureTime);
+
+    expect(server.configManager.getConfig().activeMode).toBe('read_only');
+
+    const rawAuth = fs.readFileSync(server.authStore.storePath, 'utf8').replace(/^\uFEFF/, '');
+    fs.writeFileSync(server.authStore.storePath, '\uFEFF' + rawAuth, 'utf8');
+    fs.utimesSync(server.authStore.storePath, futureTime, futureTime);
+
+    expect(server.authStore.listPats().length).toBeGreaterThanOrEqual(1);
   });
 });

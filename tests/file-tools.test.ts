@@ -60,7 +60,8 @@ describe('FileToolsService (Cross-Platform Read/Search/Edit)', () => {
     const read = fileTools.readFile({ path: 'src/app.ts', start_line: 2, end_line: 3 }, 'read_only');
     expect(read.startLine).toBe(2);
     expect(read.endLine).toBe(3);
-    expect(read.content).toContain('return `Hello ${name}`;');
+    expect(read.text).toContain('return `Hello ${name}`;');
+    expect('content' in read).toBe(false);
 
     expect(() => fileTools.readFile({ path: 'binary.bin' }, 'read_only')).toThrow(/binary/i);
   });

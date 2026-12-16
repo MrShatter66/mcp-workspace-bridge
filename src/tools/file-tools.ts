@@ -351,7 +351,7 @@ export class FileToolsService {
       endLine: actualEndLine,
       hasMore: actualEndLine < totalLines || byteTruncated,
       numberedContent,
-      content: joined,
+      text: joined,
     };
   }
 
