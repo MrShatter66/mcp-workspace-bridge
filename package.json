@@ -1,0 +1,58 @@
+{
+  "name": "mcp-workspace-bridge",
+  "version": "1.0.0",
+  "description": "Cross-platform local MCP server for ChatGPT Web and Gemini Web with OAuth 2.1, workspace sandboxing, tiered command execution, and reconnectable background jobs.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "mcp-workspace-bridge": "./dist/cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MrShatter66/mcp-workspace-bridge.git"
+  },
+  "homepage": "https://github.com/MrShatter66/mcp-workspace-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/MrShatter66/mcp-workspace-bridge/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "chatgpt",
+    "gemini",
+    "oauth2",
+    "workspace",
+    "cross-platform",
+    "macos",
+    "windows"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:releases": "node scripts/build-releases.mjs",
+    "dev": "tsx src/cli.ts serve",
+    "start": "node dist/cli.js serve",
+    "cli": "node dist/cli.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}
