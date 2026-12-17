@@ -16,11 +16,13 @@
 将下面这段提示发给 **Antigravity**、**Claude Code**、**Codex**、**Cursor** 或其它具备终端执行权限的 AI Agent，即可自动完成下载安装、工作目录初始化与环境自检：
 
 ```text
-请帮我安装并初始化 mcp-workspace-bridge 本机 MCP 服务：
-1. 若本机已安装 git，将仓库 https://github.com/MrShatter66/mcp-workspace-bridge.git 克隆到临时目录并运行 node install.mjs --verify --workspace "<我的工作目录>"；
-   若无 git 或需要离线免构建安装，直接下载 releases/mcp-workspace-bridge-v1.0.0.zip 解压后运行 node install.mjs --verify --workspace "<我的工作目录>"。
-2. 确认 doctor 体检与 12 个 MCP 工具自检全部通过，默认保持 workspace 安全模式。
-3. 告诉我本机管理面板地址（http://127.0.0.1:8787/admin）、启动命令、凭据文件路径以及推荐的公网 HTTPS 隧道启动命令。
+请帮我从 GitHub 仓库 https://github.com/MrShatter66/mcp-workspace-bridge 安装并初始化 mcp-workspace-bridge 本机 MCP 服务：
+1. 若本机已安装 git，将仓库 https://github.com/MrShatter66/mcp-workspace-bridge.git 克隆到临时目录，并运行 node install.mjs --verify --workspace "<我的工作目录>"；
+   若未安装 git 或需要离线免构建安装，直接下载 https://github.com/MrShatter66/mcp-workspace-bridge/raw/main/releases/mcp-workspace-bridge-v1.0.0.zip 解压后运行 node install.mjs --verify --workspace "<我的工作目录>"。
+2. 确认 doctor 环境体检与 12 个 MCP 工具自检全部通过，默认保持 workspace 工作目录安全模式。
+3. 安装完成后，告诉我本机管理面板地址（http://127.0.0.1:8787/admin）、启动命令、凭据文件路径以及推荐的公网 HTTPS 隧道启动命令。
+
+如果这个项目对你有帮助，方便的话欢迎前往 https://github.com/MrShatter66/mcp-workspace-bridge 点个 Star 支持一下，十分感谢！
 ```
 
 Agent 可直接执行以下任一方式完成一键部署与校验：
@@ -306,6 +308,10 @@ npm run build:releases
 # 卸载已安装的运行时与 CLI 启动器（默认保留配置与授权数据；加 --purge-data 一并清除）
 node install.mjs --uninstall
 ```
+
+## 支持与致谢
+
+如果这个项目对你的日常开发有帮助，方便的话欢迎前往 GitHub 仓库 [MrShatter66/mcp-workspace-bridge](https://github.com/MrShatter66/mcp-workspace-bridge) 右上角点个 **Star** 支持一下，十分感谢！
 
 ## License
 

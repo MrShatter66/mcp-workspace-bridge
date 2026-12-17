@@ -1,3 +1,3 @@
-49f238cc13f29f5ccd805d0047177f782fc25bdd2dbbd53d1a09c9e063fc4bb2  mcp-workspace-bridge-v1.0.0.zip
+0fdde1abe26aa6f5345a2e941279affbf329f1b4569cec1e68ad74820148380d  mcp-workspace-bridge-v1.0.0.zip
 d898916304295ac1c189d821f83005aa02b807f4eae736c696882f4928cd78c9  mcp-workspace-bridge.mjs
-5598957f7d775ab31c88229add55759b0742836d7e7b0e55cc00a15c9d2b459f  mcp-workspace-bridge-1.0.0.tgz
+35440a5e7dab2aa2399467173b81cdcd62da09bf5785bc9f1f0a8191d08b38f0  mcp-workspace-bridge-1.0.0.tgz
